@@ -1,0 +1,1020 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blessed Angel Glorious Schools — Fun Quiz!</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&display=swap");
+
+      :root {
+        --navy: #1b3a6b;
+        --gold: #ffc93c;
+        --pink: #ff6fb5;
+        --teal: #2ec4b6;
+        --purple: #9b5de5;
+        --orange: #ff9f1c;
+        --green: #2ecc71;
+        --red: #ff4757;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Baloo 2", "Comic Sans MS", system-ui, sans-serif;
+        background: linear-gradient(
+          135deg,
+          #dff6ff 0%,
+          #ffe9f4 50%,
+          #fff6d6 100%
+        );
+        background-attachment: fixed;
+        color: var(--navy);
+        min-height: 100vh;
+        padding: 24px 16px 60px;
+      }
+
+      .doodle {
+        position: fixed;
+        font-size: 2.4rem;
+        opacity: 0.35;
+        pointer-events: none;
+        animation: float 6s ease-in-out infinite;
+        z-index: 0;
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0) rotate(-6deg);
+        }
+        50% {
+          transform: translateY(-18px) rotate(6deg);
+        }
+      }
+
+      .wrap {
+        max-width: 640px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 1;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      .school-name {
+        display: inline-block;
+        background: #fff;
+        border: 4px dashed var(--gold);
+        border-radius: 24px;
+        padding: 12px 20px;
+        box-shadow: 0 8px 0 rgba(27, 58, 107, 0.12);
+        transform: rotate(-1.5deg);
+      }
+      .school-name h1 {
+        font-size: 1.4rem;
+        font-weight: 800;
+        line-height: 1.15;
+        color: var(--navy);
+      }
+      .school-name h1 span {
+        color: var(--pink);
+      }
+
+      .start-card {
+        background: #fff;
+        border-radius: 28px;
+        padding: 36px 24px;
+        text-align: center;
+        box-shadow: 0 10px 0 rgba(27, 58, 107, 0.12);
+      }
+      .start-card .emoji-row {
+        font-size: 2.6rem;
+        margin-bottom: 8px;
+        letter-spacing: 6px;
+      }
+      .start-hello {
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: var(--navy);
+        margin-bottom: 10px;
+        line-height: 1.15;
+      }
+      .start-hello .wave {
+        display: inline-block;
+        animation: wave 1.6s infinite;
+        transform-origin: 70% 70%;
+      }
+      @keyframes wave {
+        0%,
+        60%,
+        100% {
+          transform: rotate(0deg);
+        }
+        10%,
+        30% {
+          transform: rotate(18deg);
+        }
+        20%,
+        40% {
+          transform: rotate(-8deg);
+        }
+      }
+      .start-card p {
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: #4a5568;
+        line-height: 1.55;
+        margin-bottom: 26px;
+      }
+
+      .big-btn {
+        font-family: inherit;
+        font-size: 1.3rem;
+        font-weight: 800;
+        color: #fff;
+        background: linear-gradient(135deg, var(--purple), var(--pink));
+        border: none;
+        border-radius: 999px;
+        padding: 16px 44px;
+        cursor: pointer;
+        box-shadow: 0 6px 0 #7a3fb8;
+        transition:
+          transform 0.1s,
+          box-shadow 0.1s;
+      }
+      .big-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 0 #7a3fb8;
+      }
+      .big-btn:active {
+        transform: translateY(4px);
+        box-shadow: 0 2px 0 #7a3fb8;
+      }
+      .big-btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .quiz-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+      }
+      .pill {
+        background: #fff;
+        border-radius: 999px;
+        padding: 8px 18px;
+        font-weight: 800;
+        font-size: 0.95rem;
+        box-shadow: 0 4px 0 rgba(27, 58, 107, 0.12);
+      }
+      .pill.timer {
+        background: var(--navy);
+        color: #fff;
+        font-variant-numeric: tabular-nums;
+        min-width: 96px;
+        text-align: center;
+      }
+      .pill.timer.low {
+        background: var(--red);
+        animation: pulse 0.8s infinite;
+      }
+      @keyframes pulse {
+        50% {
+          transform: scale(1.08);
+        }
+      }
+
+      .q-card {
+        background: #fff;
+        border-radius: 26px;
+        padding: 26px 22px;
+        box-shadow: 0 8px 0 rgba(27, 58, 107, 0.1);
+        border-top: 8px solid var(--teal);
+        animation: pop 0.25s ease-out;
+      }
+      @keyframes pop {
+        from {
+          opacity: 0;
+          transform: scale(0.96) translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+      .q-badge {
+        display: inline-block;
+        background: var(--gold);
+        color: var(--navy);
+        font-weight: 800;
+        font-size: 0.85rem;
+        padding: 4px 14px;
+        border-radius: 999px;
+        margin-bottom: 12px;
+      }
+      .q-text {
+        font-size: 1.25rem;
+        font-weight: 800;
+        line-height: 1.35;
+        margin-bottom: 20px;
+      }
+
+      .options {
+        display: grid;
+        gap: 12px;
+      }
+      .option {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        padding: 14px 16px;
+        border: 3px solid #e6e2d8;
+        border-radius: 16px;
+        background: #faf8f2;
+        font-family: inherit;
+        font-size: 1.02rem;
+        font-weight: 700;
+        color: var(--navy);
+        text-align: left;
+        cursor: pointer;
+        transition:
+          border-color 0.15s,
+          background 0.15s,
+          transform 0.1s;
+      }
+      .option:hover {
+        border-color: var(--gold);
+        background: #fffdf5;
+        transform: translateY(-1px);
+      }
+      .option.selected {
+        border-color: var(--purple);
+        background: #f3ecff;
+      }
+      .option .letter {
+        flex-shrink: 0;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: #fff;
+        border: 2px solid #e6e2d8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 0.9rem;
+      }
+      .option.selected .letter {
+        background: var(--purple);
+        border-color: var(--purple);
+        color: #fff;
+      }
+
+      .progress {
+        height: 10px;
+        background: #fff;
+        border-radius: 999px;
+        overflow: hidden;
+        margin-top: 20px;
+        box-shadow: inset 0 2px 4px rgba(27, 58, 107, 0.1);
+      }
+      .progress > div {
+        height: 100%;
+        background: linear-gradient(90deg, var(--teal), var(--green));
+        width: 0%;
+        border-radius: 999px;
+        transition: width 0.35s ease;
+      }
+
+      .next-wrap {
+        text-align: center;
+        margin-top: 22px;
+      }
+      .hint {
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: #7a8595;
+        margin-top: 10px;
+      }
+
+      .result-card {
+        background: #fff;
+        border-radius: 28px;
+        padding: 30px 22px;
+        text-align: center;
+        box-shadow: 0 10px 0 rgba(27, 58, 107, 0.12);
+        margin-bottom: 20px;
+      }
+      .result-emoji {
+        font-size: 3.4rem;
+        line-height: 1;
+        margin-bottom: 6px;
+      }
+      .result-score {
+        font-size: 3rem;
+        font-weight: 800;
+        color: var(--navy);
+        line-height: 1;
+      }
+      .result-msg {
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: #5a6472;
+        margin-top: 8px;
+      }
+
+      .review-card {
+        background: #fff;
+        border-radius: 18px;
+        padding: 14px 18px;
+        margin-bottom: 12px;
+        box-shadow: 0 4px 0 rgba(27, 58, 107, 0.08);
+        border-left: 8px solid #e6e2d8;
+        font-size: 0.98rem;
+      }
+      .review-card.correct {
+        border-left-color: var(--green);
+      }
+      .review-card.wrong {
+        border-left-color: var(--red);
+      }
+      .review-card .rq {
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+      .review-card .ra {
+        color: #5a6472;
+        font-weight: 600;
+      }
+      .review-card .ra .good {
+        color: var(--green);
+      }
+      .review-card .ra .bad {
+        color: var(--red);
+      }
+      .review-card .fix {
+        color: var(--green);
+        font-weight: 700;
+        margin-top: 3px;
+      }
+
+      .btn-row {
+        text-align: center;
+        margin-top: 18px;
+      }
+
+      /* ---------- name prompt ---------- */
+      .name-prompt {
+        background: #fff;
+        border-radius: 22px;
+        padding: 22px;
+        text-align: center;
+        box-shadow: 0 6px 0 rgba(27, 58, 107, 0.1);
+        margin-bottom: 18px;
+      }
+      .name-prompt label {
+        display: block;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--navy);
+        margin-bottom: 12px;
+      }
+      .name-prompt input {
+        font-family: inherit;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--navy);
+        width: 100%;
+        max-width: 340px;
+        padding: 12px 16px;
+        border: 3px solid #e6e2d8;
+        border-radius: 14px;
+        background: #faf8f2;
+        text-align: center;
+        outline: none;
+        transition: border-color 0.15s;
+      }
+      .name-prompt input:focus {
+        border-color: var(--purple);
+        background: #fff;
+      }
+
+      /* ---------- certificate ---------- */
+      .cert-section {
+        margin-top: 8px;
+      }
+      .cert-wrap {
+        background: #fffef8;
+        border: 4px solid var(--gold);
+        border-radius: 20px;
+        padding: 30px 24px;
+        text-align: center;
+        position: relative;
+        box-shadow: 0 10px 0 rgba(27, 58, 107, 0.1);
+        overflow: hidden;
+      }
+      .cert-wrap::before {
+        content: "";
+        position: absolute;
+        inset: 10px;
+        border: 2px dashed #e6d6a8;
+        border-radius: 12px;
+        pointer-events: none;
+      }
+      .cert-ribbon {
+        font-size: 2.4rem;
+        line-height: 1;
+        margin-bottom: 6px;
+      }
+      .cert-title {
+        font-size: 1.7rem;
+        font-weight: 800;
+        color: var(--navy);
+        letter-spacing: 1px;
+        margin-bottom: 2px;
+      }
+      .cert-sub {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #8a7a4a;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        margin-bottom: 18px;
+      }
+      .cert-line {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #4a5568;
+        margin-bottom: 6px;
+      }
+      .cert-name {
+        font-size: 2rem;
+        font-weight: 800;
+        color: var(--purple);
+        line-height: 1.2;
+        margin: 4px 0 10px;
+        padding-bottom: 6px;
+        border-bottom: 3px dotted #d9c89a;
+        display: inline-block;
+        min-width: 60%;
+        word-break: break-word;
+      }
+      .cert-score {
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: var(--green);
+        margin: 10px 0 4px;
+      }
+      .cert-msg {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #5a6472;
+        max-width: 420px;
+        margin: 8px auto 18px;
+        line-height: 1.45;
+      }
+      .cert-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 12px;
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: #7a8595;
+        margin-top: 18px;
+        flex-wrap: wrap;
+      }
+      .cert-meta span {
+        flex: 1;
+        text-align: center;
+      }
+      .cert-meta .sig-line {
+        display: block;
+        border-top: 2px solid #d9c89a;
+        margin-top: 18px;
+        padding-top: 4px;
+        font-size: 0.8rem;
+        color: #8a7a4a;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      /* ---------- print styles ---------- */
+      @media print {
+        body {
+          background: #fff !important;
+          padding: 0;
+        }
+        .doodle,
+        .header,
+        .result-card,
+        #reviewContainer,
+        .btn-row,
+        .name-prompt,
+        .no-print {
+          display: none !important;
+        }
+        .wrap {
+          max-width: 100%;
+        }
+        .cert-wrap {
+          border: 6px double #b8911f;
+          box-shadow: none;
+          page-break-inside: avoid;
+        }
+        .cert-wrap::before {
+          border-color: #b8911f;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .school-name h1 {
+          font-size: 1.15rem;
+        }
+        .q-text {
+          font-size: 1.1rem;
+        }
+        .big-btn {
+          font-size: 1.1rem;
+          padding: 14px 30px;
+        }
+        .start-hello {
+          font-size: 1.7rem;
+        }
+        .cert-name {
+          font-size: 1.5rem;
+        }
+        .cert-title {
+          font-size: 1.35rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="doodle" style="top: 6%; left: 4%">⭐</div>
+    <div class="doodle" style="top: 18%; right: 5%; animation-delay: 1s">
+      🌈
+    </div>
+    <div class="doodle" style="bottom: 12%; left: 6%; animation-delay: 2s">
+      🎈
+    </div>
+    <div class="doodle" style="bottom: 20%; right: 7%; animation-delay: 0.5s">
+      ✏️
+    </div>
+    <div class="doodle" style="top: 45%; left: 2%; animation-delay: 1.5s">
+      🦋
+    </div>
+    <div class="doodle" style="top: 55%; right: 3%; animation-delay: 2.5s">
+      🌟
+    </div>
+
+    <div class="wrap">
+      <div class="header">
+        <div class="school-name">
+          <h1>Blessed <span>Angel</span> Glorious Schools</h1>
+        </div>
+      </div>
+
+      <!-- START -->
+      <section id="startScreen" class="start-card">
+        <div class="emoji-row">😀 🎉 📚</div>
+        <h2 class="start-hello">Hello Students <span class="wave">👋</span></h2>
+        <p>
+          Welcome to our school quiz!<br />
+          You have <b>10 questions</b>, one at a time.<br />
+          Each question gives you <b>1 minute</b> — you can answer faster! ⏱️
+        </p>
+        <button class="big-btn" id="startBtn">Start Your Quiz 🚀</button>
+      </section>
+
+      <!-- QUIZ -->
+      <section id="quizScreen" class="hidden">
+        <div class="quiz-top">
+          <span class="pill" id="qCount">Question 1 of 10</span>
+          <span class="pill timer" id="timerPill">1:00</span>
+        </div>
+        <div class="q-card" id="questionCard">
+          <span class="q-badge" id="qBadge">Question 1</span>
+          <div class="q-text" id="questionText"></div>
+          <div class="options" id="optionsContainer"></div>
+        </div>
+        <div class="progress"><div id="progressBar"></div></div>
+        <div class="next-wrap">
+          <button class="big-btn" id="nextBtn" disabled>Next ➡️</button>
+          <p class="hint" id="hint">Choose an answer to continue.</p>
+        </div>
+      </section>
+
+      <!-- RESULTS -->
+      <section id="resultScreen" class="hidden">
+        <div class="result-card">
+          <div class="result-emoji" id="resultEmoji">🌟</div>
+          <div class="result-score" id="resultScore">0 / 10</div>
+          <div class="result-msg" id="resultMsg"></div>
+        </div>
+
+        <!-- Name prompt for certificate -->
+        <div class="name-prompt no-print" id="namePrompt">
+          <label for="studentName"
+            >✍️ Type your name for your certificate</label
+          >
+          <input
+            type="text"
+            id="studentName"
+            placeholder="Your name here..."
+            maxlength="40"
+            autocomplete="off"
+          />
+        </div>
+
+        <!-- Certificate -->
+        <div class="cert-section" id="certSection">
+          <div class="cert-wrap" id="certificate">
+            <div class="cert-ribbon">🏅</div>
+            <div class="cert-title">CERTIFICATE</div>
+            <div class="cert-sub">of Achievement</div>
+            <div class="cert-line">
+              This certificate is proudly presented to
+            </div>
+            <div class="cert-name" id="certName">Student</div>
+            <div class="cert-score" id="certScore">0 / 10</div>
+            <div class="cert-msg" id="certMsg"></div>
+            <div class="cert-meta">
+              <span>
+                <span id="certDate"></span>
+                <span class="sig-line">Date</span>
+              </span>
+              <span>
+                <span id="certSchool">Blessed Angel Glorious Schools</span>
+                <span class="sig-line">School</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row no-print">
+          <button class="big-btn" id="printBtn" style="margin-bottom: 12px">
+            🖨️ Print Certificate
+          </button>
+          <button
+            class="big-btn"
+            id="retryBtn"
+            style="
+              background: linear-gradient(135deg, var(--teal), var(--green));
+              box-shadow: 0 6px 0 #1e8a5e;
+            "
+          >
+            Try Again 🔁
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      /* =========================================================
+   QUESTION BANK — answer = index of correct option in the
+   ORIGINAL options array (before shuffling).
+   ========================================================= */
+      const QUESTION_BANK = [
+        {
+          question: "What is the full name of our school?",
+          options: [
+            "Blessed Angel Glorious Schools",
+            "Blessed Angels Glory School",
+            "Glorious Angel Blessed Schools",
+            "Angel Blessed Glorious School",
+          ],
+          answer: 0,
+        },
+        {
+          question:
+            "How many words are in our school name “Blessed Angel Glorious Schools”?",
+          options: ["3", "4", "5", "6"],
+          answer: 1,
+        },
+        {
+          question:
+            "Which word in our school name means “holy and favoured by God”?",
+          options: ["Angel", "Glorious", "Blessed", "Schools"],
+          answer: 2,
+        },
+        {
+          question:
+            "Which word in our school name means “beautiful, honourable and full of glory”?",
+          options: ["Blessed", "Angel", "Glorious", "Schools"],
+          answer: 2,
+        },
+        {
+          question: "What do we call the owner/founder of our school?",
+          options: ["Principal", "Dr. Bolanle", "H O S", "Bursar"],
+          answer: 1,
+        },
+        {
+          question:
+            "What do we call the head teacher who runs the school daily?",
+          options: ["Principal", "Head of School", "Class Prefect", "Security"],
+          answer: 1,
+        },
+        {
+          question:
+            "Every morning before lessons, all students gather for what?",
+          options: [
+            "Break time",
+            "Assembly / Morning Devotion",
+            "Sports",
+            "Closing",
+          ],
+          answer: 1,
+        },
+        {
+          question:
+            "Which of these is a good behaviour expected of a Blessed Angel Glorious Schools student?",
+          options: [
+            "Fighting and noise-making",
+            "Respect, cleanliness and hard work",
+            "Coming late every day",
+            "Not doing homework",
+          ],
+          answer: 1,
+        },
+        {
+          question:
+            "If a visitor asks “Which school do you attend?”, what will you answer?",
+          options: [
+            "Blessed Angel Glorious Schools",
+            "I don’t know",
+            "Any school",
+            "My mummy’s school",
+          ],
+          answer: 0,
+        },
+        {
+          question:
+            "A student of Blessed Angel Glorious Schools should be proud to be called what?",
+          options: [
+            "A Glorious Angel",
+            "A troublesome student",
+            "A lazy student",
+            "A rude student",
+          ],
+          answer: 0,
+        },
+      ];
+
+      const SECONDS_PER_QUESTION = 60;
+      const LETTERS = ["A", "B", "C", "D"];
+
+      /* ---------- shuffle helpers ---------- */
+      function shuffleArray(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function shuffleDifferent(arr) {
+        if (arr.length < 2) return arr.slice();
+        let out,
+          attempts = 0;
+        do {
+          out = shuffleArray(arr);
+          attempts++;
+        } while (attempts < 20 && out.every((v, i) => v === arr[i]));
+        return out;
+      }
+
+      function buildRun() {
+        const shuffledBank = shuffleDifferent(QUESTION_BANK);
+        return shuffledBank.map((q) => {
+          const correctText = q.options[q.answer];
+          const shuffledOptions = shuffleDifferent(q.options);
+          return {
+            question: q.question,
+            options: shuffledOptions,
+            correctIndex: shuffledOptions.indexOf(correctText),
+          };
+        });
+      }
+
+      /* ---------- state ---------- */
+      let run = [];
+      let current = 0;
+      let selected = null;
+      let answers = [];
+      let timerId = null;
+      let secondsLeft = SECONDS_PER_QUESTION;
+      let submitted = false;
+
+      /* ---------- elements ---------- */
+      const startScreen = document.getElementById("startScreen");
+      const quizScreen = document.getElementById("quizScreen");
+      const resultScreen = document.getElementById("resultScreen");
+      const startBtn = document.getElementById("startBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const retryBtn = document.getElementById("retryBtn");
+      const printBtn = document.getElementById("printBtn");
+      const qCount = document.getElementById("qCount");
+      const timerPill = document.getElementById("timerPill");
+      const questionCard = document.getElementById("questionCard");
+      const qBadge = document.getElementById("qBadge");
+      const questionText = document.getElementById("questionText");
+      const optionsContainer = document.getElementById("optionsContainer");
+      const progressBar = document.getElementById("progressBar");
+      const hint = document.getElementById("hint");
+      const resultEmoji = document.getElementById("resultEmoji");
+      const resultScore = document.getElementById("resultScore");
+      const resultMsg = document.getElementById("resultMsg");
+      const studentName = document.getElementById("studentName");
+      const certName = document.getElementById("certName");
+      const certScore = document.getElementById("certScore");
+      const certMsg = document.getElementById("certMsg");
+      const certDate = document.getElementById("certDate");
+
+      /* ---------- flow ---------- */
+      function startQuiz() {
+        run = buildRun();
+        current = 0;
+        answers = [];
+        submitted = false;
+        startScreen.classList.add("hidden");
+        resultScreen.classList.add("hidden");
+        quizScreen.classList.remove("hidden");
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderQuestion() {
+        selected = null;
+        nextBtn.disabled = true;
+        nextBtn.textContent =
+          current === run.length - 1 ? "Finish ✅" : "Next ➡️";
+        hint.textContent = "Choose an answer to continue.";
+
+        const q = run[current];
+        qCount.textContent = `Question ${current + 1} of ${run.length}`;
+        qBadge.textContent = `Question ${current + 1}`;
+        questionText.textContent = q.question;
+
+        optionsContainer.innerHTML = "";
+        q.options.forEach((opt, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option";
+          btn.innerHTML = `<span class="letter">${LETTERS[i]}</span><span>${opt}</span>`;
+          btn.addEventListener("click", () => selectOption(i, btn));
+          optionsContainer.appendChild(btn);
+        });
+
+        questionCard.style.animation = "none";
+        void questionCard.offsetWidth;
+        questionCard.style.animation = "";
+
+        progressBar.style.width = `${(current / run.length) * 100}%`;
+        startTimer();
+      }
+
+      function selectOption(i, btn) {
+        selected = i;
+        [...optionsContainer.children].forEach((c) =>
+          c.classList.remove("selected"),
+        );
+        btn.classList.add("selected");
+        nextBtn.disabled = false;
+        hint.textContent = "Tap Next to continue, or wait for the timer. ⏱️";
+      }
+
+      /* ---------- timer ---------- */
+      function startTimer() {
+        clearInterval(timerId);
+        secondsLeft = SECONDS_PER_QUESTION;
+        updateTimer();
+        timerId = setInterval(() => {
+          secondsLeft--;
+          updateTimer();
+          if (secondsLeft <= 0) {
+            clearInterval(timerId);
+            lockAndAdvance();
+          }
+        }, 1000);
+      }
+
+      function updateTimer() {
+        const m = Math.floor(Math.max(secondsLeft, 0) / 60);
+        const s = Math.max(secondsLeft, 0) % 60;
+        timerPill.textContent = `${m}:${String(s).padStart(2, "0")}`;
+        timerPill.classList.toggle("low", secondsLeft <= 10);
+      }
+
+      /* ---------- advance ---------- */
+      function lockAndAdvance() {
+        clearInterval(timerId);
+        const q = run[current];
+        const chosenText = selected !== null ? q.options[selected] : null;
+        const correctText = q.options[q.correctIndex];
+        answers.push({
+          question: q.question,
+          chosen: chosenText,
+          correct: correctText,
+          isCorrect: chosenText === correctText,
+        });
+
+        current++;
+        if (current < run.length) {
+          renderQuestion();
+        } else {
+          showResults();
+        }
+      }
+
+      /* ---------- results + certificate ---------- */
+      function showResults() {
+        if (submitted) return;
+        submitted = true;
+        clearInterval(timerId);
+
+        quizScreen.classList.add("hidden");
+        resultScreen.classList.remove("hidden");
+
+        const score = answers.filter((a) => a.isCorrect).length;
+        const pct = score / answers.length;
+
+        let emoji, msg, certMessage;
+        if (pct === 1) {
+          emoji = "🏆";
+          msg = "Perfect score! You are a true Glorious Angel! 🌟";
+          certMessage =
+            "For outstanding excellence — a perfect score! You are a shining Glorious Angel. 🌟";
+        } else if (pct >= 0.7) {
+          emoji = "😄";
+          msg = "Well done! You know your school very well. 👏";
+          certMessage =
+            "For a wonderful performance and great knowledge of our school. Keep shining! ✨";
+        } else if (pct >= 0.5) {
+          emoji = "🙂";
+          msg = "Good effort! Check the answers and try again.";
+          certMessage =
+            "For a good effort in our school quiz. Keep learning and growing! 📚";
+        } else {
+          emoji = "💪";
+          msg = "Keep practising! You'll do better next time.";
+          certMessage =
+            "For taking part in our school quiz. Keep practising — you can do it! 💪";
+        }
+
+        resultEmoji.textContent = emoji;
+        resultScore.textContent = `${score} / ${answers.length}`;
+        resultMsg.textContent = msg;
+
+        // fill the certificate
+        certName.textContent = "Student"; // updated live when they type
+        certScore.textContent = `Score: ${score} / ${answers.length}`;
+        certMsg.textContent = certMessage;
+        certDate.textContent = new Date().toLocaleDateString("en-GB", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        });
+
+        // reset name field & focus so they can type right away
+        studentName.value = "";
+        setTimeout(() => studentName.focus(), 300);
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      /* live-update the certificate name */
+      studentName.addEventListener("input", () => {
+        const v = studentName.value.trim();
+        certName.textContent = v || "Student";
+      });
+
+      /* print only the certificate */
+      printBtn.addEventListener("click", () => {
+        const entered = studentName.value.trim();
+        if (entered) certName.textContent = entered;
+        window.print();
+      });
+
+      /* ---------- events ---------- */
+      startBtn.addEventListener("click", startQuiz);
+      retryBtn.addEventListener("click", startQuiz);
+      nextBtn.addEventListener("click", lockAndAdvance);
+    </script>
+  </body>
+</html>
